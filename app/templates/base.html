@@ -18,20 +18,20 @@
             <nav class="sidebar-nav" aria-label="主导航">
                 <p class="nav-caption">业务工作台</p>
                 {% if current_user.role == 'AGENT' %}
-                    <a href="{{ url_for('tickets.new_ticket') }}"><span class="nav-icon">＋</span>提交报修</a>
-                    <a href="{{ url_for('tickets.list_tickets') }}"><span class="nav-icon">▤</span>我的报修</a>
+                    <a class="{% if request.endpoint == 'tickets.new_ticket' %}is-active{% endif %}" href="{{ url_for('tickets.new_ticket') }}"><span class="nav-icon">＋</span>提交报修</a>
+                    <a class="{% if request.endpoint in ['tickets.list_tickets', 'tickets.ticket_detail'] %}is-active{% endif %}" href="{{ url_for('tickets.list_tickets') }}"><span class="nav-icon">▤</span>我的报修</a>
                 {% elif current_user.role == 'REVIEWER' %}
-                    <a href="{{ url_for('tickets.list_tickets') }}"><span class="nav-icon">▤</span>工单处理</a>
+                    <a class="{% if request.endpoint in ['tickets.list_tickets', 'tickets.ticket_detail'] %}is-active{% endif %}" href="{{ url_for('tickets.list_tickets') }}"><span class="nav-icon">▤</span>工单处理</a>
                 {% elif current_user.role == 'ADMIN' %}
-                    <a href="{{ url_for('knowledge.list_entries') }}"><span class="nav-icon">◇</span>知识库管理</a>
-                    <a href="{{ url_for('auth.user_list') }}"><span class="nav-icon">◉</span>账户管理</a>
+                    <a class="{% if request.endpoint in ['knowledge.list_entries', 'knowledge.edit_entry'] %}is-active{% endif %}" href="{{ url_for('knowledge.list_entries') }}"><span class="nav-icon">◇</span>知识库管理</a>
+                    <a class="{% if request.endpoint == 'auth.user_list' %}is-active{% endif %}" href="{{ url_for('auth.user_list') }}"><span class="nav-icon">◉</span>账户管理</a>
                 {% endif %}
             </nav>
             <div class="sidebar-foot">© 2026 智维服务<br>本地业务演示环境</div>
         </aside>
         <section class="app-main">
             <header class="workspace-header">
-                <div class="workspace-context"><span class="context-dot"></span>售后服务工作台</div>
+                <div class="workspace-context"><span class="context-dot"></span>{{ role_labels.get(current_user.role, current_user.role) }} · 售后服务工作台</div>
                 <div class="account-menu">
                     <span class="account-avatar">{{ current_user.username[:1]|upper }}</span>
                     <span><strong>{{ current_user.username }}</strong><small>{{ role_labels.get(current_user.role, current_user.role) }}</small></span>

@@ -2,9 +2,9 @@
 {% block title %}工单详情 {{ ticket.ticket_id }} - 售后报修智能分诊平台{% endblock %}
 
 {% block content %}
-<div class="page-card">
+<div class="page-card ticket-detail-page">
     <div class="page-heading">
-        <h1 class="page-title">工单详情</h1>
+        <div><p class="workspace-eyebrow">SERVICE TICKET · {{ ticket.ticket_id }}</p><h1 class="page-title">工单详情</h1><p class="page-hint">完整记录报修信息、系统建议与人工处置过程。</p></div>
         <a href="{{ url_for('tickets.list_tickets') }}" class="btn btn-secondary">返回列表</a>
     </div>
 

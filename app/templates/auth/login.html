@@ -2,16 +2,80 @@
 {% block title %}登录 - 售后报修智能分诊平台{% endblock %}
 
 {% block content %}
-<div class="page-card login-card">
-    <h1 class="page-title">平台登录</h1>
-    {% if no_account %}
-    <p class="alert alert-warning">尚未创建管理员账号。请在本机 .env 设置初始管理员账号与密码后，运行初始化数据库脚本。</p>
-    {% endif %}
-    <form method="post" action="{{ url_for('auth.login') }}" class="ticket-form">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <div class="form-field"><label for="username">账号</label><input id="username" name="username" autocomplete="username" required></div>
-        <div class="form-field"><label for="password">密码</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
-        <div class="form-actions"><button type="submit" class="btn btn-primary">登录</button></div>
-    </form>
-</div>
+<section class="login-experience" aria-labelledby="login-title">
+    <div class="login-hero" aria-hidden="true">
+        <div class="login-hero__topline">
+            <span class="login-hero__mark"><i></i><i></i><i></i></span>
+            <span>智维服务</span>
+        </div>
+        <div class="login-hero__copy">
+            <p class="login-hero__eyebrow">AFTER-SALES INTELLIGENCE</p>
+            <h2>让每一次报修<br>更快抵达解决方案。</h2>
+            <p>面向制造设备售后场景的报修、分诊与处置协同平台。</p>
+        </div>
+        <div class="login-hero__signal">
+            <span class="login-hero__signal-dot"></span>
+            <span>服务工作台 · 已就绪</span>
+        </div>
+        <div class="login-hero__grid"></div>
+    </div>
+
+    <div class="login-panel">
+        <div class="login-panel__inner">
+            <div class="login-panel__heading">
+                <p class="login-panel__eyebrow">欢迎回来</p>
+                <h1 id="login-title">登录服务工作台</h1>
+                <p>使用您的平台账号进入对应的业务空间。</p>
+            </div>
+
+            {% if no_account %}
+            <p class="alert alert-warning">尚未创建管理员账号。请在本机 .env 设置初始管理员账号与密码后，运行初始化数据库脚本。</p>
+            {% endif %}
+
+            <form method="post" action="{{ url_for('auth.login') }}" class="login-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="login-field">
+                    <label for="username">账号</label>
+                    <div class="login-input-wrap">
+                        <span class="login-input-icon" aria-hidden="true">◌</span>
+                        <input id="username" name="username" autocomplete="username" placeholder="请输入账号" required autofocus>
+                    </div>
+                </div>
+                <div class="login-field">
+                    <label for="password">密码</label>
+                    <div class="login-input-wrap">
+                        <span class="login-input-icon" aria-hidden="true">⌁</span>
+                        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码" required>
+                        <button class="password-toggle" type="button" aria-label="显示密码" aria-pressed="false">显示</button>
+                    </div>
+                </div>
+                <button type="submit" class="login-submit">
+                    <span>进入工作台</span><span aria-hidden="true">→</span>
+                </button>
+            </form>
+
+            <div class="login-panel__security">
+                <span class="login-panel__security-icon" aria-hidden="true">✓</span>
+                <span>账号访问受角色权限与安全策略保护</span>
+            </div>
+        </div>
+        <p class="login-panel__footer">智维服务平台 <span>·</span> 本地业务演示环境</p>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const toggle = document.querySelector('.password-toggle');
+    const password = document.querySelector('#password');
+    if (toggle && password) {
+        toggle.addEventListener('click', () => {
+            const isHidden = password.type === 'password';
+            password.type = isHidden ? 'text' : 'password';
+            toggle.textContent = isHidden ? '隐藏' : '显示';
+            toggle.setAttribute('aria-label', isHidden ? '隐藏密码' : '显示密码');
+            toggle.setAttribute('aria-pressed', String(isHidden));
+        });
+    }
+</script>
 {% endblock %}

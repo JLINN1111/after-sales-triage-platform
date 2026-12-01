@@ -4,12 +4,13 @@
 {% block content %}
 <div class="page-card">
     <div class="page-heading">
-        <h1 class="page-title">{{ page_title }}</h1>
+        <div><p class="workspace-eyebrow">{{ role_labels.get(current_user.role, current_user.role) }} WORKSPACE</p><h1 class="page-title">{{ page_title }}</h1><p class="page-hint">集中查看当前权限范围内的报修进度与待处理事项。</p></div>
         {% if can('ticket:submit') %}<a href="{{ url_for('tickets.new_ticket') }}" class="btn btn-primary">+ 提交报修</a>{% endif %}
     </div>
 
     {% if tickets %}
-    <table class="ticket-table">
+    <div class="list-summary"><span>工单总数 <strong>{{ tickets|length }}</strong></span><span>按提交时间展示最新记录</span></div>
+    <div class="table-wrap"><table class="ticket-table">
         <thead>
             <tr>
                 <th>工单编号</th>
@@ -38,7 +39,7 @@
             </tr>
             {% endfor %}
         </tbody>
-    </table>
+    </table></div>
     {% else %}
     <p class="empty-hint">暂无工单。<a href="{{ url_for('tickets.new_ticket') }}">提交第一张报修单</a>。</p>
     {% endif %}
